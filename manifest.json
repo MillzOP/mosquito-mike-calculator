@@ -2,7 +2,7 @@
   "name": "Mosquito Mike",
   "short_name": "MM Calc",
   "description": "Mosquito Mike Package Calculator",
-  "start_url": "/",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8f9fa",
   "theme_color": "#DC143C",
