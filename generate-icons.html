@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generate PWA Icons</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 40px; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #DC143C; }
+        canvas { border: 1px solid #ddd; margin: 10px 0; display: block; }
+        button { background: #DC143C; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 16px; margin: 5px; }
+        button:hover { background: #B91227; }
+        .instructions { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px; }
+        .instructions ol { margin: 10px 0; padding-left: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PWA Icon Generator</h1>
+        <p>Click the buttons below to download your app icons:</p>
+
+        <h3>192x192 Icon</h3>
+        <canvas id="canvas192" width="192" height="192"></canvas>
+        <button onclick="download('canvas192', 'icon-192.png')">Download icon-192.png</button>
+
+        <h3>512x512 Icon</h3>
+        <canvas id="canvas512" width="512" height="512"></canvas>
+        <button onclick="download('canvas512', 'icon-512.png')">Download icon-512.png</button>
+
+        <h3>180x180 Apple Touch Icon</h3>
+        <canvas id="canvas180" width="180" height="180"></canvas>
+        <button onclick="download('canvas180', 'apple-touch-icon.png')">Download apple-touch-icon.png</button>
+
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ol>
+                <li>Click each download button above</li>
+                <li>Save the PNG files to your project folder (same folder as index.html)</li>
+                <li>You should have: icon-192.png, icon-512.png, and apple-touch-icon.png</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function drawIcon(canvas) {
+            const ctx = canvas.getContext('2d');
+            const size = canvas.width;
+            const scale = size / 512;
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#DC143C');
+            gradient.addColorStop(1, '#B91227');
+
+            // Rounded rectangle background
+            const radius = 96 * scale;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(size - radius, 0);
+            ctx.quadraticCurveTo(size, 0, size, radius);
+            ctx.lineTo(size, size - radius);
+            ctx.quadraticCurveTo(size, size, size - radius, size);
+            ctx.lineTo(radius, size);
+            ctx.quadraticCurveTo(0, size, 0, size - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // MM Text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${180 * scale}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('MM', size / 2, size / 2 + 20 * scale);
+
+            // Small mosquito icon above (simplified)
+            const cx = size / 2;
+            const cy = 85 * scale;
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+
+            // Body
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, 22 * scale, 12 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.ellipse(cx, cy + 22 * scale, 15 * scale, 18 * scale, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Proboscis
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.lineWidth = 3 * scale;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + 40 * scale);
+            ctx.lineTo(cx, cy + 58 * scale);
+            ctx.stroke();
+
+            // Wings
+            ctx.lineWidth = 2.5 * scale;
+            ctx.beginPath();
+            ctx.moveTo(cx - 18 * scale, cy + 10 * scale);
+            ctx.lineTo(cx - 40 * scale, cy - 8 * scale);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx + 18 * scale, cy + 10 * scale);
+            ctx.lineTo(cx + 40 * scale, cy - 8 * scale);
+            ctx.stroke();
+
+            // Legs
+            ctx.lineWidth = 1.5 * scale;
+            ctx.beginPath();
+            ctx.moveTo(cx - 12 * scale, cy + 28 * scale);
+            ctx.lineTo(cx - 28 * scale, cy + 45 * scale);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx + 12 * scale, cy + 28 * scale);
+            ctx.lineTo(cx + 28 * scale, cy + 45 * scale);
+            ctx.stroke();
+        }
+
+        function download(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Draw all icons on page load
+        window.onload = function() {
+            drawIcon(document.getElementById('canvas192'));
+            drawIcon(document.getElementById('canvas512'));
+            drawIcon(document.getElementById('canvas180'));
+        };
+    </script>
+</body>
+</html>
